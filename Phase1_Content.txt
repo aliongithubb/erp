@@ -1,0 +1,296 @@
+
+PHASE 1
+
+We’ll proceed with creating the Feature Specification Document (FSD) for Phase 1 of NetBitSol — your unified business management software.
+Below is the full FSD in Markdown format covering:
+Core Platform (User, Auth, Roles, Tenant)
+Finance & Accounting (MVP scope)
+Web App Foundation
+Mobile App Skeleton
+SaaS Infrastructure Setup
+Beta Pilot Overview
+
+
+This Feature Specification Document details the functional and technical specifications for Phase 1 (MVP) of NetBitSol — a modular, scalable business platform unifying core business operations.The MVP focuses on Core Platform and Finance & Accounting modules, establishing the foundation for all other components planned in later phases.
+
+Objective
+Description
+🚀 Establish Core Platform
+Implement multi-tenant SaaS architecture, authentication, RBAC, user management, and configurations.
+💰 Deliver Finance & Accounting MVP
+Enable essential finance workflows: chart of accounts, invoicing, AP/AR, and basic reporting.
+🌐 Launch Web App UI
+Provide responsive browser-based access with dashboards and navigation for future modules.
+📱 Develop Mobile App Skeleton
+Basic login, dashboard overview, and notification center for mobile readiness.
+☁️ Deploy SaaS Infrastructure
+Cloud setup (multi-tenant DB, CI/CD, monitoring).
+🧪 Run Beta Program
+Deliver pilot version to selected SMBs for feedback and usability testing.
+
+In Scope
+Out of Scope (Deferred)
+Core Platform (Users, Auth, Tenants, Roles, Audit)
+Advanced modules (CRM, Inventory, HR, Projects)
+Finance & Accounting MVP
+Payroll, budgeting, multi-entity consolidation
+Basic Web UI & Mobile UI
+Offline mode for mobile
+SaaS infra deployment + admin console
+On-premises version
+Notifications & logging
+AI/analytics dashboard
+
+Role
+Description
+Access Modules
+System Admin
+Global control over tenant configurations, roles & security policies.
+All modules
+Finance Manager
+Responsible for transactions, invoicing, and reports.
+Finance module + reports
+Accountant
+Performs journal entries, bill payments, and reconciliations.
+Finance sub-modules only
+Business Owner
+Reviews financial overview dashboard and approves transactions.
+Dashboard + approvals
+Support User
+Limited to audit logs and basic reports.
+Read-only views
+
+Login methods: Email + password | SSO (Google OAuth 2.0)
+MFA: Optional (two-factor authentication)
+Password Policy: Min 8 chars, 1 upper, 1 lower, 1 number, 1 symbol
+Session Management: JWT-based tokens with refresh cycle (24 hrs)
+User Lifecycle: Create → Invite → Activate → Suspend → Delete
+Role-based access control (RBAC).
+Predefined roles: Admin, Finance Manager, Accountant, Owner.
+Custom roles creation allowed with granular permissions (per module, per action).
+Each tenant represents a business organization.
+Data isolation per tenant via unique schema or tenant ID.
+Tenant onboarding API with default chart of accounts template.
+CRUD operations for user accounts.
+Invite users via email; assign role during invite.
+Password reset via email link.
+User status tracking (Active, Pending, Suspended).
+Record every create/update/delete action.
+Audit record fields: user_id, entity, action, timestamp, IP.
+Admin dashboard filter by user, date, module.
+Email notifications for invoices, payments, user invites.
+Push notifications on mobile for approvals.
+Configurable notification preferences per user.
+
+Default chart pre-loaded per industry template (Service, Retail, Manufacturing).
+Custom account creation (Assets, Liabilities, Equity, Income, Expense).
+Account code generation auto/manual.
+Manual journal entry interface.
+Automated ledger posting on invoice/payment events.
+Ledger view: filter by account, period, status.
+Customer master management.
+Create sales invoices (manual & import).
+Payment recording (cash/bank).
+Outstanding aging report (7/15/30 days).
+Supplier master management.
+Bill entry for expenses/purchases.
+Payment voucher creation.
+Aging report for outstanding bills.
+Support for single tax code (VAT/GST).
+Tax rate per item/account configurable.
+Basic tax report (summary by rate and period).
+Trial Balance, P&L, Balance Sheet (basic layout).
+Export PDF/Excel.
+Filter by date range, department, cost center.
+
+Role-based widgets: Finance summary, pending invoices, latest transactions.
+Configurable cards (quick links, KPIs).
+Notification bell + activity feed.
+Dashboard 
+├── Finance 
+│ ├── Chart of Accounts 
+│ ├── Invoices 
+│ ├── Payments 
+│ ├── Reports 
+│ └── Settings 
+└── Admin 
+├── Users 
+├── Roles 
+├── Tenants 
+├── Audit Logs 
+└── Config
+Responsive layout (React + Tailwind CSS).
+Clean, card-based design.
+Contextual tooltips and inline help.
+Light + Dark mode.
+
+Login via email & password (SSO future).
+JWT token sync with web backend.
+Compact view of financial KPIs.
+Push notifications for invoice approvals and payments.
+Flutter or React Native.
+Shared API gateway with web app.
+Future offline capability planned for Phase 2.
+
+Area
+Specification
+Cloud Provider
+AWS or Azure
+Architecture
+Microservices + API Gateway + PostgreSQL + Redis
+Deployment Model
+Multi-tenant SaaS
+CI/CD
+GitHub Actions + Docker + Kubernetes
+Monitoring
+Prometheus + Grafana + ELK Stack
+Security
+HTTPS (TLS 1.2+), JWT, encryption at rest (AES-256), audit logging
+Backup/DR
+Daily backups + replica region for disaster recovery
+
+Item
+Description
+Pilot Customers
+10–20 SMBs from retail, services, or manufacturing sectors.
+Duration
+2 months of real-usage testing.
+Feedback Metrics
+Usability score (> 80%), bug rate, performance (< 2 sec load time).
+Support Mechanism
+Dedicated Slack channel + weekly check-ins + survey.
+
+Users ──< Roles >── Permissions
+│
+└──< Tenants >── Settings
+│
+├──< Accounts >
+│ └──< Transactions >
+│ ├──< Invoices >
+│ └──< Payments >
+└──< AuditLogs >
+
+Entity
+Endpoint
+Method
+Description
+Auth
+/api/v1/auth/login
+POST
+Authenticate user, return JWT.
+Users
+/api/v1/users
+GET/POST
+Manage user records.
+Roles
+/api/v1/roles
+GET/POST/PUT
+Create & assign roles.
+Tenants
+/api/v1/tenants
+POST
+Register new business tenant.
+Accounts
+/api/v1/accounts
+GET/POST
+Manage chart of accounts.
+Invoices
+/api/v1/invoices
+GET/POST/PUT
+Create or update customer invoices.
+Payments
+/api/v1/payments
+POST
+Record payments and link to invoices.
+Reports
+/api/v1/reports/trialbalance
+GET
+Generate financial reports.
+AuditLogs
+/api/v1/audit
+GET
+Retrieve audit history.
+
+Layer
+Technology
+Frontend (Web)
+React + TypeScript + Tailwind CSS
+Backend API
+Django (DRF)
+Database
+PostgreSQL
+Caching / Queue
+Redis + RabbitMQ
+Mobile
+React Native
+Desktop
+Electron
+Auth
+JWT + OAuth2.0 (Google SSO)
+Deployment
+Docker + Kubernetes on AWS EKS
+Monitoring
+Prometheus + Grafana
+Storage
+S3 for files & backups
+
+Metric
+Target
+API Response Time
+< 500 ms avg
+Dashboard Load Time
+< 2 sec
+Uptime SLA
+99.9 %
+Concurrent Users (SMB Tenant)
+Up to 200
+Data Retention
+5 years (default)
+Audit Log Latency
+< 2 sec from event trigger
+
+Test Type
+Description
+Unit Testing
+80 % coverage minimum per service.
+Integration Testing
+Finance workflows (end-to-end invoice → payment → report).
+Performance Testing
+Load testing (200 concurrent users per tenant).
+UAT (Beta)
+Customer acceptance feedback tracked via Jira.
+Security Testing
+Penetration test for auth & data access.
+
+Risk
+Impact
+Mitigation
+API latency under multi-tenant load
+Slow UI response
+Implement caching & DB indexing
+Poor beta engagement
+Low feedback quality
+Incentivize pilot users with discounts & support
+Data integrity issues in finance
+Audit failures
+Automated unit tests + double-entry validation
+Security breach
+Loss of trust
+Use encryption + regular audits + MFA
+
+✅ Web App v1 (React frontend)
+✅ Mobile App Skeleton (login + dashboard)
+✅ Desktop App Skeleton (login + dashboard)
+✅ Backend API (v1 Core + Finance)
+✅ Multi-tenant Database schema
+✅ Admin Console (Basic User & Role Management)
+✅ CI/CD Pipeline + Cloud Deployment
+✅ Beta Pilot Program Launch
+
+Add CRM Module (Leads, Opportunities, Pipeline).
+Add Inventory Module (Products, Warehouses, Stock Levels).
+Extend mobile app for CRM & Inventory.
+Introduce Workflow Automation Engine.
+Expand reporting & dashboards with BI widgets.
+
+End of DocumentNetBitSol – Empowering Business Growth with Unified Digital Control.
